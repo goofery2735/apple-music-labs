@@ -1,0 +1,199 @@
+<Application x:Class="AppleMusicLabs.Loader.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:AppleMusicLabs.Loader"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Bg" Color="#0C0C10" />
+        <SolidColorBrush x:Key="Panel" Color="#19191D" />
+        <SolidColorBrush x:Key="PanelSoft" Color="#26FFFFFF" />
+        <SolidColorBrush x:Key="Accent" Color="#FF5A6E" />
+        <SolidColorBrush x:Key="Text" Color="#F4F1EC" />
+        <SolidColorBrush x:Key="Muted" Color="#B8F4F1EC" />
+        <SolidColorBrush x:Key="Line" Color="#1AF4F1EC" />
+
+        <!-- Glass: a frosted body that lets the ambient colour glow through, and a
+             rim that is bright on the lit edge and fades away from it. -->
+        <LinearGradientBrush x:Key="GlassFill" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#2EFFFFFF" Offset="0" />
+            <GradientStop Color="#14FFFFFF" Offset="0.45" />
+            <GradientStop Color="#0AFFFFFF" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GlassRim" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#48FFFFFF" Offset="0" />
+            <GradientStop Color="#16FFFFFF" Offset="0.4" />
+            <GradientStop Color="#10FFFFFF" Offset="0.7" />
+            <GradientStop Color="#24FFFFFF" Offset="1" />
+        </LinearGradientBrush>
+
+        <Style x:Key="GlassPanel" TargetType="Border">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PanelSoft}" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <local:GlassLens Radius="11"/>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{StaticResource GlassRim}"
+                                    BorderThickness="1"
+                                    CornerRadius="11"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                            </Border>
+                            <Border x:Name="Hover"
+                                    Background="#24FFFFFF"
+                                    CornerRadius="11"
+                                    Opacity="0"
+                                    IsHitTestVisible="False" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Hover" Property="Opacity" Value="1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dark glass items for the profile list. The default WPF list is white,
+             which made the near-white text unreadable. -->
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Row"
+                                Background="Transparent"
+                                CornerRadius="8"
+                                Margin="4,2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter TextElement.Foreground="{StaticResource Text}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="#2EFFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="#55FF2D55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="Toggle"
+                                          Focusable="False"
+                                          ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Grid><local:GlassLens Radius="11"/>
+                                        <Border x:Name="Box"
+                                                Background="#26FFFFFF"
+                                                BorderBrush="{StaticResource GlassRim}"
+                                                BorderThickness="1"
+                                                CornerRadius="11"
+                                                MinHeight="36">
+                                            <Path HorizontalAlignment="Right"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,14,0"
+                                                  Data="M0,0 L4.5,4.5 L9,0"
+                                                  Stroke="{StaticResource Muted}"
+                                                  StrokeThickness="1.8"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"
+                                                  StrokeLineJoin="Round" />
+                                        </Border></Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Box" Property="Background" Value="#3CFFFFFF" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="14,0,34,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              TextElement.Foreground="{StaticResource Text}" />
+                            <!-- The popup window opens right under the box (never over it, so it
+                                 can't catch the click that opened it), padded 24 px left, right
+                                 and below so the glass has room to grow without being cut off.
+                                 The list's 6 px gap below the box is set from code. -->
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   HorizontalOffset="-24"
+                                   VerticalOffset="0"
+                                   IsOpen="False"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="None">
+                                <Border Padding="24,0,24,24">
+                                    <Border x:Name="DropBorder"
+                                            Margin="0,6,0,0"
+                                            MinWidth="{Binding ActualWidth, ElementName=Toggle}"
+                                            RenderTransformOrigin="0.5,0.5">
+                                        <!-- Liquid glass: the layers reach past the list's edges and
+                                             the Grid's clip (a blob shape built in code) decides what
+                                             shows, so the edges can bulge while it moves. Frost is a
+                                             blurred live copy of the window behind it. -->
+                                        <Grid x:Name="DropGlass">
+                                            <Rectangle x:Name="DropFrost" Margin="-40" IsHitTestVisible="False">
+                                                <Rectangle.Effect>
+                                                    <BlurEffect Radius="26" KernelType="Gaussian" />
+                                                </Rectangle.Effect>
+                                            </Rectangle>
+                                            <Rectangle Margin="-30" Fill="#8C141419" IsHitTestVisible="False" />
+                                            <Rectangle Margin="-30" Fill="{StaticResource GlassFill}" IsHitTestVisible="False" />
+                                            <Path x:Name="DropRim"
+                                                  Stroke="{StaticResource GlassRim}"
+                                                  StrokeThickness="2"
+                                                  IsHitTestVisible="False" />
+                                            <Border Padding="2,4">
+                                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

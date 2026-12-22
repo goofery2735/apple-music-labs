@@ -1,0 +1,7 @@
+build/
+tools/zig/
+bin/
+obj/
+*.pdb
+*.lib
+*.log
